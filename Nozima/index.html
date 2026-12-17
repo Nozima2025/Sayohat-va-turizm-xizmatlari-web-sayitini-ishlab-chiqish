@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UzTravel - Sayohat va Turizm Xizmatlari</title>
+    <!-- Font Awesome ikonkalar uchun -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Asosiy CSS fayl -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigatsiya paneli -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-plane-departure"></i> Uz<span>Travel</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#tours">Turlar</a></li>
+                    <li><a href="#services">Xizmatlar</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button id="fav-btn" class="icon-btn" title="Sevimlilar">
+                    <i class="fa-solid fa-heart"></i> <span id="fav-count">0</span>
+                </button>
+                <button id="open-booking-nav" class="btn primary-btn">Bron qilish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Asosiy Banner (Hero Section) -->
+    <section id="home" class="hero">
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <h1>Dunyo bo‘ylab unutilmas sayohatlarni kashf eting</h1>
+                <p>Eng yaxshi yo‘nalishlar, qulay mehmonxonalar va ishonchli gid xizmatlari bir joyda.</p>
+                
+                <!-- Qidiruv paneli -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Shahar yoki davlat nomini yozing (masalan: Samarqand, Dubay)...">
+                    <button id="search-btn" class="btn primary-btn">Qidirish</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Turlar bo'limi -->
+    <section id="tours" class="tours-section container">
+        <div class="section-header">
+            <h2>Mashhur Sayohat Turlari</h2>
+            <p>O‘zingizga mos yo‘nalishni tanlang va sayohatni hoziroq rejalashtiring</p>
+            
+            <!-- Kategoriya filtrlari -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="uzbekistan">O‘zbekiston bo‘ylab</button>
+                <button class="filter-btn" data-filter="abroad">Xorijiy turlar</button>
+                <button class="filter-btn" data-filter="favorites">Sevimlilar (<span id="filter-fav-count">0</span>)</button>
+            </div>
+        </div>
+
+        <!-- Turlar ro'yxati (Kartochkalar) -->
+        <div class="tours-grid" id="tours-container">
+            <!-- 1-tur -->
+            <div class="tour-card" data-id="1" data-category="uzbekistan" data-title="Samarqand va Buxoro tarixiy sayohati">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=800&q=80" alt="Samarqand">
+                    <span class="badge">3 kun / 2 tun</span>
+                    <button class="like-btn" data-id="1"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="card-body">
+                    <div class="location"><i class="fa-solid fa-location-dot"></i> O‘zbekiston</div>
+                    <h3>Samarqand va Buxoro tarixiy sayohati</h3>
+                    <p class="desc">Registon maydoni, Go‘ri Amir maqbarasi va qadimiy Buxoro bo‘ylab tezyurar poyezdda sayohat.</p>
+                    <div class="card-footer">
+                        <div class="price">1 450 000 <span>so‘m</span></div>
+                        <div class="card-btns">
+                            <button class="btn outline-btn detail-btn" 
+                                data-title="Samarqand va Buxoro tarixiy sayohati"
+                                data-price="1 450 000 so‘m"
+                                data-duration="3 kun / 2 tun"
+                                data-details="Narx ichiga Afrosiyob tezyurar poyezdi chiptalari, 4 yulduzli mehmonxona, nonushta, professional gid va barcha tarixiy obidalarga kirish chiptalari kiritilgan.">
+                                Batafsil
+                            </button>
+                            <button class="btn primary-btn book-btn" data-tour="Samarqand va Buxoro tarixiy sayohati">Bron</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2-tur -->
+            <div class="tour-card" data-id="2" data-category="abroad" data-title="Dubay - Kelajak shahriga sayohat">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" alt="Dubay">
+                    <span class="badge">5 kun / 4 tun</span>
+                    <button class="like-btn" data-id="2"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="card-body">
+                    <div class="location"><i class="fa-solid fa-location-dot"></i> BAA, Dubay</div>
+                    <h3>Dubay - Kelajak shahriga sayohat</h3>
+                    <p class="desc">Burj Xalifa, cho‘l safari, Dubay Marina bo‘ylab yaxtada sayr va zamonaviy savdo markazlari.</p>
+                    <div class="card-footer">
+                        <div class="price">7 800 000 <span>so‘m</span></div>
+                        <div class="card-btns">
+                            <button class="btn outline-btn detail-btn"
+                                data-title="Dubay - Kelajak shahriga sayohat"
+                                data-price="7 800 000 so‘m"
+                                data-duration="5 kun / 4 tun"
+                                data-details="Toshkent - Dubay - Toshkent aviachiptalari, transfer, 4 yulduzli mehmonxona, tibbiy sug‘urta va cho‘l safari ekskursiyasi narx ichida.">
+                                Batafsil
+                            </button>
+                            <button class="btn primary-btn book-btn" data-tour="Dubay - Kelajak shahriga sayohat">Bron</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-tur -->
+            <div class="tour-card" data-id="3" data-category="abroad" data-title="Istanbul - Ikki qit'a chorrahasi">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80" alt="Istanbul">
+                    <span class="badge">6 kun / 5 tun</span>
+                    <button class="like-btn" data-id="3"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="card-body">
+                    <div class="location"><i class="fa-solid fa-location-dot"></i> Turkiya, Istanbul</div>
+                    <h3>Istanbul - Ikki qit'a chorrahasi</h3>
+                    <p class="desc">Bosfor bo‘g‘ozida kemada sayr, Ayo Sofiya, Sultonahmet maydoni va mashhur turk shirinliklari.</p>
+                    <div class="card-footer">
+                        <div class="price">6 900 000 <span>so‘m</span></div>
+                        <div class="card-btns">
+                            <button class="btn outline-btn detail-btn"
+                                data-title="Istanbul - Ikki qit'a chorrahasi"
+                                data-price="6 900 000 so‘m"
+                                data-duration="6 kun / 5 tun"
+                                data-details="To‘g‘ridan-to‘g‘ri aviareys, shahar markazidagi mehmonxona, nonushta, Bosfor sayri va gid xizmati kiritilgan.">
+                                Batafsil
+                            </button>
+                            <button class="btn primary-btn book-btn" data-tour="Istanbul - Ikki qit'a chorrahasi">Bron</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-tur -->
+            <div class="tour-card" data-id="4" data-category="uzbekistan" data-title="Xiva - Ochiq osmon ostidagi muzey">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", alt="Xiva">
+                    <span class="badge">2 kun / 1 tun</span>
+                    <button class="like-btn" data-id="4"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="card-body">
+                    <div class="location"><i class="fa-solid fa-location-dot"></i> O‘zbekiston, Xorazm</div>
+                    <h3>Xiva - Ochiq osmon ostidagi muzey</h3>
+                    <p class="desc">Ichan-Qal’a, Kalta Minor, Tosh Hovli saroyi va Xorazm milliy taomlaridan tatib ko‘rish.</p>
+                    <div class="card-footer">
+                        <div class="price">1 150 000 <span>so‘m</span></div>
+                        <div class="card-btns">
+                            <button class="btn outline-btn detail-btn"
+                                data-title="Xiva - Ochiq osmon ostidagi muzey"
+                                data-price="1 150 000 so‘m"
+                                data-duration="2 kun / 1 tun"
+                                data-details="Transport xizmati, Ichan-Qal’a ichidagi milliy uslubdagi mehmonxona, nonushta va tarixchi gid hamrohligi.">
+                                Batafsil
+                            </button>
+                            <button class="btn primary-btn book-btn" data-tour="Xiva - Ochiq osmon ostidagi muzey">Bron</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Qidiruvda hech narsa topilmasa chiqadigan xabar -->
+        <div id="no-results" class="no-results" style="display: none;">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>Afsuski, so‘rovingiz bo‘yicha tur topilmadi.</h3>
+            <p>Boshqa kalit so‘z bilan qidirib ko‘ring.</p>
+        </div>
+    </section>
+
+    <!-- Xizmatlar bo'limi -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bizning Xizmatlarimiz</h2>
+                <p>Sayohat davomida sizga kerak bo‘ladigan barcha qulayliklar</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-box">
+                    <i class="fa-solid fa-plane"></i>
+                    <h3>Aviachiptalar</h3>
+                    <p>Dunyo bo‘ylab barcha yo‘nalishlarga eng arzon va qulay aviachiptalarni band qilish.</p>
+                </div>
+                <div class="service-box">
+                    <i class="fa-solid fa-hotel"></i>
+                    <h3>Mehmonxonalar</h3>
+                    <p>3 yulduzlidan 5 yulduzligacha bo‘lgan ishonchli va shinam mehmonxonalar.</p>
+                </div>
+                <div class="service-box">
+                    <i class="fa-solid fa-passport"></i>
+                    <h3>Viza ko‘magi</h3>
+                    <p>Xorijiy davlatlarga viza hujjatlarini tez va xatosiz rasmiylashtirishda yordam.</p>
+                </div>
+                <div class="service-box">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <h3>Professional Gidlar</h3>
+                    <p>O‘zbek, rus va ingliz tillarida so‘zlashuvchi tajribali sayohat yo‘lboshchilari.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aloqa va Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#" class="logo footer-logo"><i class="fa-solid fa-plane-departure"></i> Uz<span>Travel</span></a>
+                <p>Biz bilan dunyoni kashf eting. Ishonchli, qulay va hamyonbop sayohatlar tashkilotchisi.</p>
+            </div>
+            <div>
+                <h4>Tezkor havolalar</h4>
+                <ul>
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#tours">Turlar</a></li>
+                    <li><a href="#services">Xizmatlar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Bog‘lanish</h4>
+                <p><i class="fa-solid fa-phone"></i> +998 90 123 45 67</p>
+                <p><i class="fa-solid fa-envelope"></i> info@uztravel.uz</p>
+                <p><i class="fa-solid fa-location-dot"></i> O‘zbekiston</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 UzTravel. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- 1. Batafsil ma'lumot Modal oynasi -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" data-target="#detail-modal">&times;</span>
+            <h2 id="modal-tour-title">Tur nomi</h2>
+            <div class="modal-meta">
+                <span><i class="fa-regular fa-clock"></i> <strong id="modal-tour-duration"></strong></span>
+                <span><i class="fa-solid fa-tag"></i> <strong id="modal-tour-price"></strong></span>
+            </div>
+            <p id="modal-tour-desc" class="modal-desc"></p>
+            <button id="modal-book-now" class="btn primary-btn full-width">Ushbu turni bron qilish</button>
+        </div>
+    </div>
+
+    <!-- 2. Bron qilish (Buyurtma) Modal oynasi -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" data-target="#booking-modal">&times;</span>
+            <h2>Sayohatni bron qilish</h2>
+            <p class="modal-subtitle">Ma’lumotlaringizni qoldiring, operatorimiz 15 daqiqa ichida bog‘lanadi.</p>
+            
+            <form id="booking-form">
+                <div class="form-group">
+                    <label>Tanlangan tur:</label>
+                    <select id="tour-select" required>
+                        <option value="Samarqand va Buxoro tarixiy sayohati">Samarqand va Buxoro tarixiy sayohati</option>
+                        <option value="Dubay - Kelajak shahriga sayohat">Dubay - Kelajak shahriga sayohat</option>
+                        <option value="Istanbul - Ikki qit'a chorrahasi">Istanbul - Ikki qit'a chorrahasi</option>
+                        <option value="Xiva - Ochiq osmon ostidagi muzey">Xiva - Ochiq osmon ostidagi muzey</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ism va familiyangiz:</label>
+                    <input type="text" id="client-name" placeholder="Ismingizni kiriting" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefon raqamingiz:</label>
+                    <input type="tel" id="client-phone" placeholder="+998 90 000 00 00" required>
+                </div>
+                <div class="form-group">
+                    <label>Sayohat sanasi:</label>
+                    <input type="date" id="travel-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Kishilar soni:</label>
+                    <input type="number" id="people-count" min="1" max="20" value="1" required>
+                </div>
+                <button type="submit" class="btn primary-btn full-width">Buyurtmani tasdiqlash</button>
+            </form>
+
+            <!-- Muvaffaqiyatli xabar -->
+            <div id="booking-success" class="success-box" style="display: none;">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Buyurtmangiz qabul qilindi!</h3>
+                <p id="success-text"></p>
+                <button class="btn outline-btn close-modal" data-target="#booking-modal">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
